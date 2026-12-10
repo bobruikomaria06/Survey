@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бланк психодіагностичного обстеження — Варіант 8</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #dcfce7 100%);
+      background-attachment: fixed;
+      color: #1e293b;
+    }
+    .kid-card {
+      border-radius: 1.5rem;
+      border-width: 2px;
+      border-color: #e2e8f0;
+      box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.12);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 relative overflow-x-hidden">
+  <!-- Decorative soft blobs -->
+  <div class="no-print pointer-events-none fixed -top-16 -left-16 w-64 h-64 rounded-full bg-sky-300/25 blur-3xl"></div>
+  <div class="no-print pointer-events-none fixed top-1/3 -right-20 w-72 h-72 rounded-full bg-violet-300/25 blur-3xl"></div>
+  <div class="no-print pointer-events-none fixed -bottom-16 left-1/4 w-72 h-72 rounded-full bg-emerald-300/25 blur-3xl"></div>
+
+  <div class="max-w-3xl mx-auto relative z-10">
+    <!-- Top Header Card -->
+    <header class="bg-white/95 backdrop-blur-sm kid-card overflow-hidden mb-5 print-card">
+      <div class="h-3 bg-gradient-to-r from-sky-400 via-violet-500 to-emerald-400"></div>
+      <div class="p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="no-print w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 flex items-center justify-center text-2xl shadow-sm float-slow shrink-0">
+              🦊
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Опитування про настрій і думки</h1>
+              <p class="text-sm text-slate-500 font-semibold mt-0.5">Бланк психодіагностичного обстеження • Варіант 8</p>
+            </div>
+          </div>
+          <span id="step-badge" class="no-print inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-violet-100 text-violet-700 border border-violet-200">
+            Крок 1 з 4
+          </span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="no-print mt-5">
+          <div class="w-full bg-slate-100 rounded-full h-3.5 p-0.5 overflow-hidden border border-slate-200/70">
+            <div id="progress-bar" class="bg-gradient-to-r from-sky-400 via-violet-500 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 25%"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 mt-2.5 text-[11px] sm:text-xs text-slate-500 font-bold">
+            <button type="button" data-nav-step="0" class="step-tab text-left truncate text-violet-700">👋 1. Знайомство</button>
+            <button type="button" data-nav-step="1" class="step-tab text-center truncate hover:text-violet-600">🌤️ 2. Настрій</button>
+            <button type="button" data-nav-step="2" class="step-tab text-center truncate hover:text-violet-600">💛 3. Самопочуття</button>
+            <button type="button" data-nav-step="3" class="step-tab text-right truncate hover:text-violet-600">✏️ 4. Думки</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Validation Banner -->
+    <div id="error-banner" class="hidden no-print mb-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2.5" role="alert">
+      <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+      </svg>
+      <div>
+        <p class="font-semibold">Будь ласка, заповніть усі обов’язкові поля поточного розділу.</p>
+        <p id="error-detail" class="text-rose-700 text-xs mt-0.5"></p>
+      </div>
+    </div>
+
+    <!-- Main Form Container -->
+    <main id="survey-container">
+      <!-- Step 0: Дані -->
+      <section id="step-0" class="step-section space-y-4">
+        <div class="bg-white/95 backdrop-blur-sm kid-card p-5 sm:p-7">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">👋 Давай познайомимось!</h2>
+          <p class="text-sm text-slate-500 mb-5">Напиши трохи про себе перед початком. Тут немає «правильних» чи «неправильних» відповідей!</p>
+
+          <div class="space-y-4">
+            <div>
+              <label for="input-name" class="block text-sm font-medium text-slate-800 mb-1.5">
+                ПІБ (або шифр) <span class="text-rose-600">*</span>
+              </label>
+              <input id="input-name" type="text" placeholder="Введіть ПІБ або шифр"
+                class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="input-age" class="block text-sm font-medium text-slate-800 mb-1.5">
+                  Вік <span class="text-rose-600">*</span>
+                </label>
+                <input id="input-age" type="number" min="1" max="120" placeholder="Наприклад, 24"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" />
+              </div>
+
+              <div>
+                <label for="input-gender" class="block text-sm font-medium text-slate-800 mb-1.5">
+                  Стать <span class="text-rose-600">*</span>
+                </label>
+                <select id="input-gender"
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                  <option value="">Оберіть варіант</option>
+                  <option value="Жіноча">Жіноча</option>
+                  <option value="Чоловіча">Чоловіча</option>
+                  <option value="Інше / не вказувати">Інше / не вказувати</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 1: Методика 1 (HADS) -->
+      <section id="step-1" class="step-section hidden space-y-4">
+        <div class="bg-gradient-to-r from-sky-50 to-indigo-50 kid-card border-sky-200 p-5 sm:p-6">
+          <h2 class="text-lg sm:text-xl font-extrabold text-sky-950">🌤️ Розділ 2. Твій настрій за останній тиждень</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            <strong>Інструкція:</strong> Прочитайте кожне твердження і позначте варіант відповіді, який найточніше описує, як Ви почувалися протягом останнього тижня. Не обдумуйте відповіді надто довго — перша реакція зазвичай найточніша.
+          </p>
+        </div>
+        <div id="hads-questions-list" class="space-y-4"></div>
+      </section>
+
+      <!-- Step 2: Методика 2 (Шкала депресії) -->
+      <section id="step-2" class="step-section hidden space-y-4">
+        <div class="bg-gradient-to-r from-amber-50 to-orange-50 kid-card border-amber-200 p-5 sm:p-6">
+          <h2 class="text-lg sm:text-xl font-extrabold text-amber-950">💛 Розділ 3. Як часто ти почуваєшся так?</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            <strong>Інструкція:</strong> Прочитайте кожне твердження і позначте, як часто Ви почувалися так протягом останніх двох тижнів.
+          </p>
+        </div>
+        <div id="m2-questions-list" class="space-y-3"></div>
+      </section>
+
+      <!-- Step 3: Методика 3 (Незакінчені речення) -->
+      <section id="step-3" class="step-section hidden space-y-4">
+        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 kid-card border-emerald-200 p-5 sm:p-6">
+          <h2 class="text-lg sm:text-xl font-extrabold text-emerald-950">✏️ Розділ 4. Закінчи речення!</h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            <strong>Інструкція:</strong> Закінчіть кожне речення першою думкою, яка спаде на думку. Пишіть швидко, не обдумуючи довго.
+          </p>
+        </div>
+        <div id="m3-questions-list" class="space-y-4"></div>
+      </section>
+
+      <!-- Navigation Footer -->
+      <div id="nav-controls" class="no-print mt-6 flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-prev" type="button"
+          class="px-5 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 text-sm font-bold hover:bg-slate-50 transition disabled:opacity-40 disabled:cursor-not-allowed">
+          ← Назад
+        </button>
+
+        <div class="flex items-center gap-3">
+          <button id="btn-clear" type="button"
+            class="px-4 py-3 rounded-2xl text-sm font-bold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+            Очистити форму
+          </button>
+          <button id="btn-next" type="button"
+            class="px-7 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-violet-600 text-white text-sm font-extrabold hover:opacity-95 shadow-md transition">
+            Далі →
+          </button>
+          <button id="btn-submit" type="button"
+            class="hidden px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-sm font-extrabold hover:opacity-95 shadow-md transition">
+            Надіслати відповіді ✨
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Participant Thank You View (no scores shown) -->
+    <section id="thankyou-section" class="hidden">
+      <div class="bg-white/95 backdrop-blur-sm kid-card p-7 sm:p-10 text-center">
+        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-200 to-teal-300 flex items-center justify-center mx-auto mb-5 text-4xl shadow-sm float-slow">
+          🎉
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Супер! Дякуємо за участь!</h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2.5 max-w-md mx-auto font-medium">
+          Твої відповіді успішно надіслано. Ти чудово впорався(-лася)!
+        </p>
+        <div class="mt-7">
+          <button id="btn-new-participant" type="button"
+            class="px-6 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 text-sm font-bold hover:bg-slate-50 transition">
+            Нове заповнення
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Researcher-Only Results View (PIN protected) -->
+    <section id="results-section" class="hidden space-y-5">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 mb-2">
+              Кабінет дослідника
+            </span>
+            <h2 class="text-xl font-bold text-slate-900">Результати обстеження</h2>
+            <p id="res-meta" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+
+          <div class="no-print flex flex-wrap gap-2">
+            <button id="btn-copy" type="button"
+              class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition">
+              Копіювати текст
+            </button>
+            <button id="btn-csv" type="button"
+              class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-medium hover:bg-slate-50 transition">
+              Завантажити CSV
+            </button>
+            <button id="btn-print" type="button"
+              class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-medium hover:bg-indigo-700 transition">
+              Друк / PDF
+            </button>
+            <button id="btn-lock-researcher" type="button"
+              class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 text-xs sm:text-sm font-medium hover:bg-slate-50 transition">
+              Закрити
+            </button>
+          </div>
+        </div>
+
+        <!-- Saved submissions selector -->
+        <div id="submissions-bar" class="no-print mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <label for="submission-select" class="text-xs font-semibold text-slate-700">Збережені анкети:</label>
+            <select id="submission-select" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <button id="btn-clear-archive" type="button" class="text-xs font-medium text-rose-600 hover:text-rose-700">
+            Очистити архів
+          </button>
+        </div>
+
+        <div id="researcher-empty" class="hidden py-8 text-center text-sm text-slate-500">
+          Ще немає завершених анкет.
+        </div>
+
+        <div id="researcher-content">
+          <!-- HADS Summary Cards -->
+          <h3 class="text-base font-semibold text-slate-900 mb-3">Методика 1. Госпітальна шкала тривоги і депресії (HADS)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+              <div class="text-xs font-medium text-slate-500 uppercase tracking-wide">Шкала тривоги (Т)</div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-t-score" class="text-3xl font-bold text-slate-900">0</span>
+                <span class="text-sm text-slate-500">з 21 бала</span>
+              </div>
+              <div id="res-t-level" class="mt-2 inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold"></div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70">
+              <div class="text-xs font-medium text-slate-500 uppercase tracking-wide">Шкала депресії (Д)</div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-d-score" class="text-3xl font-bold text-slate-900">0</span>
+                <span class="text-sm text-slate-500">з 21 бала</span>
+              </div>
+              <div id="res-d-level" class="mt-2 inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold"></div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mb-6">
+            Довідка щодо інтерпретації HADS: 0–7 — норма, 8–10 — субклінічно виражена, 11 і більше — клінічно виражена тривога/депресія.
+          </p>
+
+          <!-- Method 2 Summary -->
+          <h3 class="text-base font-semibold text-slate-900 mb-3">Методика 2. Шкала депресії (Цунга / Балашової)</h3>
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/70 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-medium text-slate-500 uppercase tracking-wide">Загальний бал (РД)</div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="res-m2-score" class="text-3xl font-bold text-slate-900">0</span>
+                <span class="text-sm text-slate-500">з 80 балів (діапазон 20–80)</span>
+              </div>
+            </div>
+            <div id="res-m2-level" class="inline-block px-3 py-1 rounded-md text-xs font-semibold"></div>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">
+            Довідка: &lt;50 — відсутність виражених проявів, 50–59 — легкі прояви, 60–69 — субдепресивний стан, 70–80 — виражені прояви.
+          </p>
+          <div id="res-m2-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden mb-6 text-sm"></div>
+
+          <!-- Method 3 Summary -->
+          <h3 class="text-base font-semibold text-slate-900 mb-3">Методика 3. Метод незакінчених речень</h3>
+          <div id="res-m3-list" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discreet Footer Link for Researcher -->
+    <footer class="no-print mt-8 text-center">
+      <button id="btn-open-researcher" type="button" class="text-xs text-slate-400 hover:text-slate-600 underline underline-offset-2 transition">
+        Вхід для дослідника
+      </button>
+    </footer>
+
+    <!-- PIN Modal -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-xl shadow-xl border border-slate-200 max-w-sm w-full p-5 sm:p-6">
+        <h3 class="text-base font-bold text-slate-900">Доступ до результатів</h3>
+        <p class="text-xs text-slate-500 mt-1">Введіть PIN-код дослідника, щоб переглянути відповіді та підраховані бали.</p>
+        <input id="pin-input" type="password" inputmode="numeric" placeholder="PIN-код (за замовчуванням: 1234)"
+          class="mt-3 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p id="pin-error" class="hidden text-xs text-rose-600 mt-1.5">Невірний PIN-код.</p>
+        <div class="mt-4 flex justify-end gap-2">
+          <button id="btn-pin-cancel" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+            Скасувати
+          </button>
+          <button id="btn-pin-submit" type="button" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-semibold hover:bg-indigo-700">
+            Увійти
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-lg shadow-lg transition-opacity"></div>
+  </div>
+
+  <script>
+    (function () {
+      const hadsData = [
+        {
+          id: 1,
+          scale: "T",
+          text: "1. Я перебуваю у стані напруги або у «заведеному» стані",
+          options: [
+            { score: 3, label: "Більшу частину часу" },
+            { score: 2, label: "Значну частину часу" },
+            { score: 1, label: "Час від часу, від випадку до випадку" },
+            { score: 0, label: "Ніколи" }
+          ]
+        },
+        {
+          id: 2,
+          scale: "D",
+          text: "2. Я відчуваю себе загальмованим(-ою) і роблю все повільно",
+          options: [
+            { score: 3, label: "Майже весь час" },
+            { score: 2, label: "Дуже часто" },
+            { score: 1, label: "Іноді" },
+            { score: 0, label: "Абсолютно ні" }
+          ]
+        },
+        {
+          id: 3,
+          scale: "T",
+          text: "3. У мене присутнє відчуття переляку, подібне до «метеликів у животі» (внутрішнє тремтіння)",
+          options: [
+            { score: 0, label: "Абсолютно немає" },
+            { score: 1, label: "Від випадку до випадку" },
+            { score: 2, label: "Досить часто" },
+            { score: 3, label: "Дуже часто" }
+          ]
+        },
+        {
+          id: 4,
+          scale: "D",
+          text: "4. Я можу отримувати задоволення від того ж самого, як і раніше",
+          options: [
+            { score: 0, label: "Безумовно, в такому самому обсязі" },
+            { score: 1, label: "Так, але не настільки, як раніше" },
+            { score: 2, label: "Лише трохи" },
+            { score: 3, label: "Майже ні" }
+          ]
+        },
+        {
+          id: 5,
+          scale: "T",
+          text: "5. У мене є якесь страшне відчуття, неначе станеться щось жахливе",
+          options: [
+            { score: 3, label: "Так, є дуже виразне погане передчуття" },
+            { score: 2, label: "Так, але це відчуття не настільки важке" },
+            { score: 1, label: "Трохи, однак це не турбує мене" },
+            { score: 0, label: "Абсолютно немає" }
+          ]
+        },
+        {
+          id: 6,
+          scale: "D",
+          text: "6. Я втратив(-ла) цікавість до своєї зовнішності (і не стежу за нею)",
+          options: [
+            { score: 3, label: "Абсолютно так" },
+            { score: 2, label: "Стежу за собою не наскільки потрібно" },
+            { score: 1, label: "Дещо менше, ніж раніше" },
+            { score: 0, label: "Стежу за собою, як і раніше" }
+          ]
+        },
+        {
+          id: 7,
+          scale: "T",
+          text: "7. Я відчуваю неспокій і непосидючість, ніби мені весь час потрібно рухатися",
+          options: [
+            { score: 3, label: "Дійсно, дуже сильно" },
+            { score: 2, label: "Вельми значно" },
+            { score: 1, label: "Не дуже сильно" },
+            { score: 0, label: "Абсолютно немає" }
+          ]
+        },
+        {
+          id: 8,
+          scale: "D",
+          text: "8. Я здатен(-а) сміятися і сприймати смішне",
+          options: [
+            { score: 0, label: "Такою ж мірою, як і завжди" },
+            { score: 1, label: "Тепер вже не такою мірою" },
+            { score: 2, label: "Безумовно вже не настільки" },
+            { score: 3, label: "Не можу абсолютно" }
+          ]
+        },
+        {
+          id: 9,
+          scale: "T",
+          text: "9. У моїй голові крутяться неспокійні думки",
+          options: [
+            { score: 3, label: "Переважну частину часу" },
+            { score: 2, label: "Значну частину часу" },
+            { score: 1, label: "Час від часу, але не дуже часто" },
+            { score: 0, label: "Лише зрідка" }
+          ]
+        },
+        {
+          id: 10,
+          scale: "D",
+          text: "10. Я дивлюся в майбутнє, очікуючи, що можу отримувати радість і задоволення (від роботи, захоплень тощо)",
+          options: [
+            { score: 0, label: "Такою ж мірою, як і завжди" },
+            { score: 1, label: "Трохи менше, ніж зазвичай" },
+            { score: 2, label: "Набагато менше, ніж зазвичай" },
+            { score: 3, label: "Абсолютно ні" }
+          ]
+        },
+        {
+          id: 11,
+          scale: "T",
+          text: "11. Мене охоплює раптове відчуття паніки",
+          options: [
+            { score: 3, label: "Дійсно, дуже часто" },
+            { score: 2, label: "У цілому часто" },
+            { score: 1, label: "Нечасто" },
+            { score: 0, label: "Абсолютно ні" }
+          ]
+        },
+        {
+          id: 12,
+          scale: "D",
+          text: "12. Я почуваюся бадьоро",
+          options: [
+            { score: 3, label: "Абсолютно ніколи" },
+            { score: 2, label: "Нечасто" },
+            { score: 1, label: "Іноді" },
+            { score: 0, label: "Більшу частину часу" }
+          ]
+        },
+        {
+          id: 13,
+          scale: "T",
+          text: "13. Я можу просто сидіти і почуватися розслабленим(-ою)",
+          options: [
+            { score: 0, label: "Абсолютно так" },
+            { score: 1, label: "Зазвичай так" },
+            { score: 2, label: "Нечасто" },
+            { score: 3, label: "Не можу абсолютно" }
+          ]
+        },
+        {
+          id: 14,
+          scale: "D",
+          text: "14. Я можу отримати задоволення від гарної книги, радіо- або телепрограми",
+          options: [
+            { score: 0, label: "Часто" },
+            { score: 1, label: "Скоріше часто" },
+            { score: 2, label: "Іноді" },
+            { score: 3, label: "Дуже рідко" }
+          ]
+        }
+      ];
+
+      const m2Statements = [
+        "Я почуваюся пригніченим(-ою) і сумним(-ою)",
+        "Вранці я почуваюся найкраще",
+        "У мене бувають напади плачу або хочеться плакати",
+        "Я погано сплю вночі",
+        "Я їм стільки ж, скільки й раніше",
+        "Мені, як і раніше, приємно спілкуватися з привабливими для мене людьми",
+        "Я помічаю, що втрачаю вагу",
+        "Мене турбують закрепи",
+        "Серце б'ється частіше, ніж зазвичай",
+        "Я втомлююся без причини",
+        "Я мислю так само ясно, як і раніше",
+        "Мені легко робити те, що я робив(-ла) раніше",
+        "Я неспокійний(-а) і не можу всидіти на місці",
+        "Я з надією дивлюся в майбутнє",
+        "Я дратівливіший(-а), ніж зазвичай",
+        "Мені легко приймати рішення",
+        "Я відчуваю, що я корисний(-а) і потрібний(-а)",
+        "Я живу досить повноцінним життям",
+        "Я відчуваю, що іншим було б краще, якби мене не стало",
+        "Мене, як і раніше, тішить те, що тішило раніше"
+      ];
+
+      const m2Columns = [
+        "Ніколи або зрідка",
+        "Іноді",
+        "Часто",
+        "Майже завжди"
+      ];
+
+      const m3Sentences = [
+        "Найчастіше я почуваюся…",
+        "Коли мені важко, я…",
+        "Мене найбільше турбує…",
+        "Коли я прокидаюся вранці…",
+        "Я втомлююся, коли…",
+        "Мені допомагає заспокоїтися…",
+        "Люди навколо мене…",
+        "Я радію, коли…",
+        "Найбільше я боюся…",
+        "Моє майбутнє здається мені…",
+        "Я хотів(-ла) би позбутися…",
+        "Якби я міг(-ла) щось змінити у своєму житті, то…"
+      ];
+
+      const RESEARCHER_PIN = "1234";
+      const SHEETDB_URL = "https://sheetdb.io/api/v1/eh2b1bzavncva";
+      const STORAGE_KEY = "psychodiagnostic_var8_state_v1";
+      const SUBMISSIONS_KEY = "psychodiagnostic_var8_submissions_v1";
+
+      const state = {
+        step: 0,
+        submitted: false,
+        researcherMode: false,
+        selectedSubmissionIdx: 0,
+        info: { name: "", age: "", gender: "" },
+        hads: {}, // id -> { score, label, scale }
+        m2: {},   // idx -> column string
+        m3: {}    // idx -> string
+      };
+
+      function getSubmissions() {
+        try {
+          const raw = localStorage.getItem(SUBMISSIONS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSubmission(entry) {
+        try {
+          const list = getSubmissions();
+          list.unshift(entry);
+          localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.info = parsed.info || state.info;
+            state.hads = parsed.hads || {};
+            state.m2 = parsed.m2 || {};
+            state.m3 = parsed.m3 || {};
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 2600);
+      }
+
+      function renderHads() {
+        const container = document.getElementById("hads-questions-list");
+        container.innerHTML = "";
+        hadsData.forEach((q) => {
+          const card = document.createElement("div");
+          card.className = "bg-white/95 backdrop-blur-sm kid-card p-5 sm:p-6 transition hover:border-sky-300";
+          card.dataset.hadsCard = String(q.id);
+
+          const title = document.createElement("p");
+          title.className = "text-sm sm:text-base font-medium text-slate-900 mb-3.5";
+          title.innerHTML = `${q.text} <span class="text-rose-600">*</span>`;
+          card.appendChild(title);
+
+          const list = document.createElement("div");
+          list.className = "space-y-2";
+
+          q.options.forEach((opt, optIdx) => {
+            const label = document.createElement("label");
+            const isSelected = state.hads[q.id] && state.hads[q.id].label === opt.label;
+            label.className = `flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition text-sm ${
+              isSelected
+                ? "border-indigo-500 bg-indigo-50/70 text-indigo-950 font-medium"
+                : "border-slate-200 hover:bg-slate-50 text-slate-700"
+            }`;
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `hads_${q.id}`;
+            radio.value = String(optIdx);
+            radio.checked = Boolean(isSelected);
+            radio.className = "w-4 h-4 text-indigo-600 focus:ring-indigo-500 shrink-0";
+
+            radio.addEventListener("change", () => {
+              state.hads[q.id] = { score: opt.score, label: opt.label, scale: q.scale };
+              saveState();
+              renderHads();
+              hideError();
+            });
+
+            const span = document.createElement("span");
+            span.textContent = opt.label;
+
+            label.appendChild(radio);
+            label.appendChild(span);
+            list.appendChild(label);
+          });
+
+          card.appendChild(list);
+          container.appendChild(card);
+        });
+      }
+
+      function renderM2() {
+        const container = document.getElementById("m2-questions-list");
+        container.innerHTML = "";
+        m2Statements.forEach((stmt, idx) => {
+          const card = document.createElement("div");
+          card.className = "bg-white/95 backdrop-blur-sm kid-card p-5 transition hover:border-amber-300";
+          card.dataset.m2Card = String(idx);
+
+          const title = document.createElement("p");
+          title.className = "text-sm sm:text-base font-medium text-slate-900 mb-3";
+          title.innerHTML = `${idx + 1}. ${stmt} <span class="text-rose-600">*</span>`;
+          card.appendChild(title);
+
+          const grid = document.createElement("div");
+          grid.className = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2";
+
+          m2Columns.forEach((col) => {
+            const isSelected = state.m2[idx] === col;
+            const label = document.createElement("label");
+            label.className = `flex items-center gap-2.5 px-3 py-2.5 rounded-lg border cursor-pointer transition text-xs sm:text-sm ${
+              isSelected
+                ? "border-indigo-500 bg-indigo-50/70 text-indigo-950 font-medium"
+                : "border-slate-200 hover:bg-slate-50 text-slate-700"
+            }`;
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `m2_${idx}`;
+            radio.value = col;
+            radio.checked = isSelected;
+            radio.className = "w-4 h-4 text-indigo-600 focus:ring-indigo-500 shrink-0";
+
+            radio.addEventListener("change", () => {
+              state.m2[idx] = col;
+              saveState();
+              renderM2();
+              hideError();
+            });
+
+            const m2Icons = {
+              "Ніколи або зрідка": "🌱",
+              "Іноді": "🌤️",
+              "Часто": "🌧️",
+              "Майже завжди": "⚡"
+            };
+            const span = document.createElement("span");
+            span.textContent = `${m2Icons[col] || ""} ${col}`;
+
+            label.appendChild(radio);
+            label.appendChild(span);
+            grid.appendChild(label);
+          });
+
+          card.appendChild(grid);
+          container.appendChild(card);
+        });
+      }
+
+      function renderM3() {
+        const container = document.getElementById("m3-questions-list");
+        container.innerHTML = "";
+        m3Sentences.forEach((promptText, idx) => {
+          const card = document.createElement("div");
+          card.className = "bg-white/95 backdrop-blur-sm kid-card p-5 transition hover:border-emerald-300";
+          card.dataset.m3Card = String(idx);
+
+          const label = document.createElement("label");
+          label.setAttribute("for", `m3_input_${idx}`);
+          label.className = "block text-sm sm:text-base font-medium text-slate-900 mb-2";
+          label.innerHTML = `${idx + 1}. ${promptText} <span class="text-rose-600">*</span>`;
+
+          const input = document.createElement("input");
+          input.id = `m3_input_${idx}`;
+          input.type = "text";
+          input.placeholder = "Продовжіть речення…";
+          input.value = state.m3[idx] || "";
+          input.className = "w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition";
+
+          input.addEventListener("input", (e) => {
+            state.m3[idx] = e.target.value;
+            saveState();
+            hideError();
+          });
+
+          card.appendChild(label);
+          card.appendChild(input);
+          container.appendChild(card);
+        });
+      }
+
+      function syncStep0Inputs() {
+        document.getElementById("input-name").value = state.info.name || "";
+        document.getElementById("input-age").value = state.info.age || "";
+        document.getElementById("input-gender").value = state.info.gender || "";
+      }
+
+      function hideError() {
+        document.getElementById("error-banner").classList.add("hidden");
+        document.querySelectorAll(".border-rose-400").forEach((el) => {
+          el.classList.remove("border-rose-400", "ring-1", "ring-rose-300");
+        });
+      }
+
+      function showError(detailText, targetEl) {
+        const banner = document.getElementById("error-banner");
+        document.getElementById("error-detail").textContent = detailText;
+        banner.classList.remove("hidden");
+        if (targetEl) {
+          targetEl.classList.add("border-rose-400", "ring-1", "ring-rose-300");
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          banner.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      function validateStep(stepIndex) {
+        hideError();
+        if (stepIndex === 0) {
+          const name = state.info.name.trim();
+          const age = String(state.info.age).trim();
+          const gender = state.info.gender.trim();
+          if (!name) {
+            showError("Вкажіть ПІБ або шифр.", document.getElementById("input-name"));
+            return false;
+          }
+          if (!age || Number(age) <= 0) {
+            showError("Вкажіть коректний вік.", document.getElementById("input-age"));
+            return false;
+          }
+          if (!gender) {
+            showError("Оберіть стать.", document.getElementById("input-gender"));
+            return false;
+          }
+          return true;
+        }
+        if (stepIndex === 1) {
+          for (const q of hadsData) {
+            if (!state.hads[q.id]) {
+              const card = document.querySelector(`[data-hads-card="${q.id}"]`);
+              showError(`Не обрано відповідь у запитанні №${q.id}.`, card);
+              return false;
+            }
+          }
+          return true;
+        }
+        if (stepIndex === 2) {
+          for (let i = 0; i < m2Statements.length; i++) {
+            if (!state.m2[i]) {
+              const card = document.querySelector(`[data-m2-card="${i}"]`);
+              showError(`Не обрано варіант для твердження №${i + 1}.`, card);
+              return false;
+            }
+          }
+          return true;
+        }
+        if (stepIndex === 3) {
+          for (let i = 0; i < m3Sentences.length; i++) {
+            if (!state.m3[i] || !state.m3[i].trim()) {
+              const card = document.querySelector(`[data-m3-card="${i}"]`);
+              showError(`Завершіть речення №${i + 1}.`, card);
+              return false;
+            }
+          }
+          return true;
+        }
+        return true;
+      }
+
+      function updateView() {
+        const surveyContainer = document.getElementById("survey-container");
+        const thankyouSection = document.getElementById("thankyou-section");
+        const resultsSection = document.getElementById("results-section");
+        const stepBadge = document.getElementById("step-badge");
+        const progressBar = document.getElementById("progress-bar");
+
+        if (state.researcherMode) {
+          surveyContainer.classList.add("hidden");
+          thankyouSection.classList.add("hidden");
+          resultsSection.classList.remove("hidden");
+          stepBadge.textContent = "Дослідник";
+          progressBar.style.width = "100%";
+          renderResults();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        resultsSection.classList.add("hidden");
+
+        if (state.submitted) {
+          surveyContainer.classList.add("hidden");
+          thankyouSection.classList.remove("hidden");
+          stepBadge.textContent = "Завершено";
+          progressBar.style.width = "100%";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        thankyouSection.classList.add("hidden");
+        surveyContainer.classList.remove("hidden");
+
+        document.querySelectorAll(".step-section").forEach((sec, idx) => {
+          sec.classList.toggle("hidden", idx !== state.step);
+        });
+
+        stepBadge.textContent = `Крок ${state.step + 1} з 4`;
+        progressBar.style.width = `${((state.step + 1) / 4) * 100}%`;
+
+        document.querySelectorAll(".step-tab").forEach((tab, idx) => {
+          if (idx === state.step) {
+            tab.classList.add("text-indigo-700", "font-semibold");
+            tab.classList.remove("text-slate-500");
+          } else {
+            tab.classList.remove("text-indigo-700", "font-semibold");
+            tab.classList.add("text-slate-500");
+          }
+        });
+
+        document.getElementById("btn-prev").disabled = state.step === 0;
+        document.getElementById("btn-next").classList.toggle("hidden", state.step === 3);
+        document.getElementById("btn-submit").classList.toggle("hidden", state.step !== 3);
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function getHadsBadge(score) {
+        if (score <= 7) {
+          return { text: "0–7 — норма", cls: "bg-emerald-100 text-emerald-800" };
+        }
+        if (score <= 10) {
+          return { text: "8–10 — субклінічно виражена", cls: "bg-amber-100 text-amber-800" };
+        }
+        return { text: "11+ — клінічно виражена", cls: "bg-rose-100 text-rose-800" };
+      }
+
+      // Пряме оцінювання: № 1, 3, 4, 7, 8, 9, 10, 13, 15, 19
+      // Зворотне оцінювання: № 2, 5, 6, 11, 12, 14, 16, 17, 18, 20
+      const m2ReverseItems = new Set([2, 5, 6, 11, 12, 14, 16, 17, 18, 20]);
+      const m2DirectScoreMap = {
+        "Ніколи або зрідка": 1,
+        "Іноді": 2,
+        "Часто": 3,
+        "Майже завжди": 4
+      };
+      const m2ReverseScoreMap = {
+        "Ніколи або зрідка": 4,
+        "Іноді": 3,
+        "Часто": 2,
+        "Майже завжди": 1
+      };
+
+      function getM2ItemScore(itemNumber, answerLabel) {
+        if (!answerLabel) return 0;
+        if (m2ReverseItems.has(itemNumber)) {
+          return m2ReverseScoreMap[answerLabel] || 0;
+        }
+        return m2DirectScoreMap[answerLabel] || 0;
+      }
+
+      function computeM2Score(m2Map) {
+        let total = 0;
+        m2Statements.forEach((_, idx) => {
+          total += getM2ItemScore(idx + 1, m2Map[idx]);
+        });
+        return total;
+      }
+
+      function getM2Badge(score) {
+        if (score < 50) {
+          return { text: "Менше 50 — Відсутність виражених депресивних проявів", cls: "bg-emerald-100 text-emerald-800" };
+        }
+        if (score <= 59) {
+          return { text: "50–59 — Легкі депресивні прояви", cls: "bg-amber-100 text-amber-800" };
+        }
+        if (score <= 69) {
+          return { text: "60–69 — Субдепресивний стан", cls: "bg-orange-100 text-orange-800" };
+        }
+        return { text: "70–80 — Виражені депресивні прояви", cls: "bg-rose-100 text-rose-800" };
+      }
+
+      function computeScores(hadsMap) {
+        let tScore = 0;
+        let dScore = 0;
+        hadsData.forEach((q) => {
+          const ans = hadsMap[q.id];
+          if (ans) {
+            if (q.scale === "T") tScore += ans.score;
+            if (q.scale === "D") dScore += ans.score;
+          }
+        });
+        return { tScore, dScore };
+      }
+
+      function getActiveRecord() {
+        const list = getSubmissions();
+        if (!list.length) return null;
+        const idx = Math.min(state.selectedSubmissionIdx, list.length - 1);
+        return list[idx];
+      }
+
+      function renderResults() {
+        const list = getSubmissions();
+        const select = document.getElementById("submission-select");
+        const emptyEl = document.getElementById("researcher-empty");
+        const contentEl = document.getElementById("researcher-content");
+        select.innerHTML = "";
+
+        if (!list.length) {
+          emptyEl.classList.remove("hidden");
+          contentEl.classList.add("hidden");
+          document.getElementById("res-meta").textContent = "Немає збережених відповідей";
+          return;
+        }
+
+        emptyEl.classList.add("hidden");
+        contentEl.classList.remove("hidden");
+
+        list.forEach((item, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `${item.info.name} (${item.timestamp})`;
+          if (idx === state.selectedSubmissionIdx) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        const rec = getActiveRecord();
+        document.getElementById("res-meta").textContent =
+          `${rec.info.name} • Вік: ${rec.info.age} • Стать: ${rec.info.gender} • ${rec.timestamp}`;
+
+        const { tScore, dScore } = computeScores(rec.hads);
+        const tBadge = getHadsBadge(tScore);
+        const dBadge = getHadsBadge(dScore);
+
+        document.getElementById("res-t-score").textContent = String(tScore);
+        const tEl = document.getElementById("res-t-level");
+        tEl.textContent = tBadge.text;
+        tEl.className = `mt-2 inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold ${tBadge.cls}`;
+
+        document.getElementById("res-d-score").textContent = String(dScore);
+        const dEl = document.getElementById("res-d-level");
+        dEl.textContent = dBadge.text;
+        dEl.className = `mt-2 inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold ${dBadge.cls}`;
+
+        const m2Total = computeM2Score(rec.m2);
+        const m2Badge = getM2Badge(m2Total);
+        document.getElementById("res-m2-score").textContent = String(m2Total);
+        const m2LevelEl = document.getElementById("res-m2-level");
+        m2LevelEl.textContent = m2Badge.text;
+        m2LevelEl.className = `inline-block px-3 py-1 rounded-md text-xs font-semibold ${m2Badge.cls}`;
+
+        const m2List = document.getElementById("res-m2-list");
+        m2List.innerHTML = "";
+        m2Statements.forEach((stmt, idx) => {
+          const itemNum = idx + 1;
+          const ans = rec.m2[idx] || "—";
+          const pts = getM2ItemScore(itemNum, rec.m2[idx]);
+          const row = document.createElement("div");
+          row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-4 py-2.5 bg-white";
+          const left = document.createElement("span");
+          left.className = "text-slate-700";
+          left.textContent = `${itemNum}. ${stmt}`;
+          const right = document.createElement("span");
+          right.className = "font-semibold text-indigo-700 shrink-0";
+          right.textContent = rec.m2[idx] ? `${ans} (${pts} б.)` : "—";
+          row.appendChild(left);
+          row.appendChild(right);
+          m2List.appendChild(row);
+        });
+
+        const m3List = document.getElementById("res-m3-list");
+        m3List.innerHTML = "";
+        m3Sentences.forEach((s, idx) => {
+          const item = document.createElement("div");
+          item.className = "p-3 rounded-lg bg-slate-50 border border-slate-200";
+          item.innerHTML = `<span class="text-slate-500">${idx + 1}. ${s}</span> <span class="font-medium text-slate-900">${escapeHtml(rec.m3[idx] || "")}</span>`;
+          m3List.appendChild(item);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildPlainTextReport() {
+        const rec = getActiveRecord();
+        if (!rec) return "";
+        const { tScore, dScore } = computeScores(rec.hads);
+        const lines = [
+          "БЛАНК ПСИХОДІАГНОСТИЧНОГО ОБСТЕЖЕННЯ (Варіант 8)",
+          `ПІБ (або шифр): ${rec.info.name}`,
+          `Вік: ${rec.info.age} | Стать: ${rec.info.gender} | Дата: ${rec.timestamp}`,
+          "",
+          "--- Методика 1. HADS ---",
+          `Сума за шкалою тривоги (Т): ${tScore} (${getHadsBadge(tScore).text})`,
+          `Сума за шкалою депресії (Д): ${dScore} (${getHadsBadge(dScore).text})`,
+          ...hadsData.map((q) => {
+            const ans = rec.hads[q.id];
+            return `${q.text} (${q.scale === "T" ? "Т" : "Д"}): ${ans ? `${ans.score} — ${ans.label}` : "—"}`;
+          }),
+          "",
+          "--- Методика 2. Шкала депресії ---",
+          `Загальний бал (РД): ${computeM2Score(rec.m2)} (${getM2Badge(computeM2Score(rec.m2)).text})`,
+          ...m2Statements.map((s, i) => `${i + 1}. ${s}: ${rec.m2[i] || "—"} (${getM2ItemScore(i + 1, rec.m2[i])} б.)`),
+          "",
+          "--- Методика 3. Метод незакінчених речень ---",
+          ...m3Sentences.map((s, i) => `${i + 1}. ${s} ${rec.m3[i] || ""}`)
+        ];
+        return lines.join("\n");
+      }
+
+      function downloadCsv() {
+        const rec = getActiveRecord();
+        if (!rec) {
+          showToast("Немає даних для експорту");
+          return;
+        }
+        const { tScore, dScore } = computeScores(rec.hads);
+        const rows = [
+          ["Розділ", "Питання", "Відповідь", "Бал"],
+          ["Дані", "ПІБ (або шифр)", rec.info.name, ""],
+          ["Дані", "Вік", rec.info.age, ""],
+          ["Дані", "Стать", rec.info.gender, ""],
+          ["Дані", "Дата", rec.timestamp, ""],
+          ["HADS Підсумок", "Шкала тривоги (Т)", getHadsBadge(tScore).text, String(tScore)],
+          ["HADS Підсумок", "Шкала депресії (Д)", getHadsBadge(dScore).text, String(dScore)]
+        ];
+        hadsData.forEach((q) => {
+          const ans = rec.hads[q.id];
+          rows.push(["HADS", q.text, ans ? ans.label : "", ans ? String(ans.score) : ""]);
+        });
+        const m2Total = computeM2Score(rec.m2);
+        rows.push(["Шкала депресії Підсумок", "Загальний бал (РД)", getM2Badge(m2Total).text, String(m2Total)]);
+        m2Statements.forEach((s, i) => {
+          rows.push(["Шкала депресії", `${i + 1}. ${s}`, rec.m2[i] || "", String(getM2ItemScore(i + 1, rec.m2[i]))]);
+        });
+        m3Sentences.forEach((s, i) => {
+          rows.push(["Незакінчені речення", `${i + 1}. ${s}`, rec.m3[i] || "", ""]);
+        });
+
+        const csvContent = "\uFEFF" + rows
+          .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `survey_${(rec.info.name || "result").replace(/\s+/g, "_")}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("CSV-файл завантажено");
+      }
+
+      // Event bindings
+      document.getElementById("input-name").addEventListener("input", (e) => {
+        state.info.name = e.target.value;
+        saveState();
+        hideError();
+      });
+      document.getElementById("input-age").addEventListener("input", (e) => {
+        state.info.age = e.target.value;
+        saveState();
+        hideError();
+      });
+      document.getElementById("input-gender").addEventListener("change", (e) => {
+        state.info.gender = e.target.value;
+        saveState();
+        hideError();
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (state.step > 0) {
+          hideError();
+          state.step -= 1;
+          updateView();
+        }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        if (validateStep(state.step)) {
+          state.step += 1;
+          updateView();
+        }
+      });
+
+      function buildSheetRow(entry) {
+        const { tScore, dScore } = computeScores(entry.hads);
+        const row = {
+          "Дата": entry.timestamp,
+          "ПІБ_або_шифр": entry.info.name,
+          "Вік": entry.info.age,
+          "Стать": entry.info.gender,
+          "HADS_Тривога_Т": tScore,
+          "HADS_Депресія_Д": dScore,
+          "HADS_Тривога_рівень": getHadsBadge(tScore).text,
+          "HADS_Депресія_рівень": getHadsBadge(dScore).text
+        };
+        hadsData.forEach((q) => {
+          const ans = entry.hads[q.id];
+          row[`HADS_${q.id}`] = ans ? `${ans.score} — ${ans.label}` : "";
+        });
+        const m2Total = computeM2Score(entry.m2);
+        row["Шкала_депресії_бал"] = m2Total;
+        row["Шкала_депресії_рівень"] = getM2Badge(m2Total).text;
+        m2Statements.forEach((_, idx) => {
+          row[`Шкала_депресії_${idx + 1}`] = entry.m2[idx] || "";
+        });
+        m3Sentences.forEach((_, idx) => {
+          row[`Речення_${idx + 1}`] = entry.m3[idx] || "";
+        });
+        return row;
+      }
+
+      document.getElementById("btn-submit").addEventListener("click", async () => {
+        if (!validateStep(state.step)) return;
+
+        const submitBtn = document.getElementById("btn-submit");
+        const prevText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Надсилання…";
+        hideError();
+
+        const entry = {
+          timestamp: new Date().toLocaleString("uk-UA"),
+          info: { ...state.info },
+          hads: { ...state.hads },
+          m2: { ...state.m2 },
+          m3: { ...state.m3 }
+        };
+
+        try {
+          const response = await fetch(SHEETDB_URL, {
+            method: "POST",
+            headers: {
+              "Accept": "application/json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ data: [buildSheetRow(entry)] })
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          saveSubmission(entry);
+          state.step = 0;
+          state.info = { name: "", age: "", gender: "" };
+          state.hads = {};
+          state.m2 = {};
+          state.m3 = {};
+          state.submitted = true;
+          saveState();
+          syncStep0Inputs();
+          renderHads();
+          renderM2();
+          renderM3();
+          updateView();
+          if (typeof confetti === "function") {
+            confetti({ particleCount: 70, spread: 65, origin: { y: 0.6 } });
+          }
+        } catch (err) {
+          showError("Не вдалося надіслати відповіді до Google Таблиці. Перевірте інтернет-з’єднання та спробуйте ще раз.", null);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        state.step = 0;
+        state.submitted = false;
+        state.info = { name: "", age: "", gender: "" };
+        state.hads = {};
+        state.m2 = {};
+        state.m3 = {};
+        saveState();
+        syncStep0Inputs();
+        renderHads();
+        renderM2();
+        renderM3();
+        hideError();
+        updateView();
+        showToast("Усі відповіді очищено");
+      });
+
+      document.getElementById("btn-new-participant").addEventListener("click", () => {
+        state.submitted = false;
+        state.step = 0;
+        updateView();
+      });
+
+      // Researcher PIN & archive handlers
+      document.getElementById("btn-open-researcher").addEventListener("click", () => {
+        document.getElementById("pin-input").value = "";
+        document.getElementById("pin-error").classList.add("hidden");
+        document.getElementById("pin-modal").classList.remove("hidden");
+        document.getElementById("pin-input").focus();
+      });
+
+      document.getElementById("btn-pin-cancel").addEventListener("click", () => {
+        document.getElementById("pin-modal").classList.add("hidden");
+      });
+
+      document.getElementById("btn-pin-submit").addEventListener("click", () => {
+        const pin = document.getElementById("pin-input").value.trim();
+        if (pin === RESEARCHER_PIN) {
+          document.getElementById("pin-modal").classList.add("hidden");
+          state.researcherMode = true;
+          state.selectedSubmissionIdx = 0;
+          updateView();
+        } else {
+          document.getElementById("pin-error").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("pin-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          document.getElementById("btn-pin-submit").click();
+        }
+      });
+
+      document.getElementById("btn-lock-researcher").addEventListener("click", () => {
+        state.researcherMode = false;
+        updateView();
+      });
+
+      document.getElementById("submission-select").addEventListener("change", (e) => {
+        state.selectedSubmissionIdx = Number(e.target.value);
+        renderResults();
+      });
+
+      document.getElementById("btn-clear-archive").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(SUBMISSIONS_KEY);
+        } catch (e) {}
+        state.selectedSubmissionIdx = 0;
+        renderResults();
+        showToast("Архів очищено");
+      });
+
+      document.querySelectorAll(".step-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetStep = Number(tab.dataset.navStep);
+          if (targetStep <= state.step || validateStep(state.step)) {
+            state.step = targetStep;
+            hideError();
+            updateView();
+          }
+        });
+      });
+
+      document.getElementById("btn-copy").addEventListener("click", () => {
+        const text = buildPlainTextReport();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast("Результати скопійовано");
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Результати скопійовано");
+        } catch (e) {
+          showToast("Не вдалося скопіювати");
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("btn-csv").addEventListener("click", downloadCsv);
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+      // Init
+      loadState();
+      syncStep0Inputs();
+      renderHads();
+      renderM2();
+      renderM3();
+      updateView();
+    })();
+  </script>
+</body>
+</html>
